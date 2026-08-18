@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#234b78" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="UNIFSA Laudos" />
+  <title>UNIFSA • Laudos Radiográficos</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/unifsa-logo-v2.png" />
+  <link rel="apple-touch-icon" href="assets/unifsa-logo-v2.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-grain" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead__inner">
+        <div class="brand">
+          <div class="brand__seal"><img src="assets/unifsa-logo-v2.png" alt="UNIFSA" /></div>
+          <div class="brand__copy">
+            <span class="eyebrow">Extensão • Radiologia Odontológica</span>
+            <h1>Laudos Radiográficos</h1>
+            <p>Centro Universitário Santo Agostinho</p>
+          </div>
+        </div>
+        <button class="icon-button steel" id="btnNewCase" type="button" title="Novo laudo" aria-label="Novo laudo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="institution-line"><i></i><i></i><i></i></div>
+    </header>
+
+    <main class="workbench">
+      <section class="panel identity-panel">
+        <div class="panel-head">
+          <div><span class="section-kicker">01 • IDENTIFICAÇÃO</span><h2>Aluno e paciente</h2></div>
+          <span class="save-state" id="saveState"><span class="save-dot"></span> salvo no aparelho</span>
+        </div>
+
+        <div class="mini-label">Dados do aluno</div>
+        <div class="field-grid student-grid">
+          <label class="field field--span2"><span>Nome do aluno</span><input id="studentName" autocomplete="name" placeholder="Nome completo" /></label>
+          <label class="field"><span>Matrícula</span><input id="studentId" inputmode="numeric" placeholder="Matrícula" /></label>
+          <label class="field"><span>Turma</span><input id="classGroup" placeholder="Ex.: Extensão 2026.2" /></label>
+          <label class="field field--span2"><span>E-mail do aluno <em>opcional</em></span><input id="studentEmail" type="email" autocomplete="email" placeholder="Para facilitar resposta do professor" /></label>
+        </div>
+
+        <div class="mini-label mini-label--patient">Dados do paciente</div>
+        <div class="field-grid patient-grid">
+          <label class="field field--span2"><span>Nome do paciente</span><input id="patientName" autocomplete="off" placeholder="Nome do paciente" /></label>
+          <label class="field"><span>Gênero</span>
+            <select id="patientGender"><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Não informado</option></select>
+          </label>
+          <label class="field"><span>Data</span><input id="examDate" type="date" /></label>
+        </div>
+      </section>
+
+      <section class="panel exam-panel">
+        <div class="panel-head compact-head">
+          <div><span class="section-kicker">02 • TIPO DE RADIOGRAFIA</span><h2>Selecione o modelo do laudo</h2></div>
+        </div>
+        <div class="exam-selector" role="radiogroup" aria-label="Tipo de radiografia">
+          <button class="exam-card" type="button" data-exam="panoramic" aria-pressed="false">
+            <span class="exam-card__icon panoramic-icon" aria-hidden="true"><svg viewBox="0 0 64 44"><path d="M9 12c7-6 16-8 23-8s16 2 23 8M10 20c6 13 14 19 22 19s16-6 22-19M17 18c3 9 8 13 15 13s12-4 15-13"/></svg></span>
+            <span class="exam-card__copy"><b>Panorâmica</b><small>Maxilares e estruturas</small></span>
+            <span class="exam-card__check">✓</span>
+          </button>
+          <button class="exam-card" type="button" data-exam="periapical" aria-pressed="false">
+            <span class="exam-card__icon" aria-hidden="true"><svg viewBox="0 0 44 54"><path d="M15 5c-5 2-7 7-6 13 1 7 4 12 5 18 1 6 3 13 8 13s7-7 8-13c1-6 4-11 5-18 1-6-1-11-6-13-5-2-9 2-14 0Z"/><path d="M22 20v24"/></svg></span>
+            <span class="exam-card__copy"><b>Periapical</b><small>Dentes e periápices</small></span>
+            <span class="exam-card__check">✓</span>
+          </button>
+          <button class="exam-card" type="button" data-exam="interproximal" aria-pressed="false">
+            <span class="exam-card__icon" aria-hidden="true"><svg viewBox="0 0 54 46"><path d="M7 8h17v15H7zM30 8h17v15H30zM10 26h14v12H10zM30 26h14v12H30z"/><path d="M24 16h6M24 32h6"/></svg></span>
+            <span class="exam-card__copy"><b>Interproximal</b><small>Coroas e cristas ósseas</small></span>
+            <span class="exam-card__check">✓</span>
+          </button>
+        </div>
+        <p class="selector-note">O modelo muda automaticamente e o PDF mantém a identidade visual do tipo selecionado.</p>
+      </section>
+
+      <section class="panel image-panel">
+        <div class="panel-head compact-head">
+          <div><span class="section-kicker">03 • RADIOGRAFIA</span><h2>Imagem para interpretação</h2></div>
+          <span class="privacy-chip">processamento local</span>
+        </div>
+        <div class="radiograph-frame" id="dropZone">
+          <div class="radiograph-stage">
+            <div class="empty-state" id="emptyState">
+              <div class="xray-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M17 9l30 46M47 9L17 55"/><circle cx="32" cy="32" r="22"/></svg></div>
+              <strong>Adicionar radiografia</strong><span>Arquivo, câmera, link ou QR Code</span>
+            </div>
+            <img id="radiographImage" alt="Radiografia importada" hidden />
+          </div>
+          <div class="image-tools" id="imageTools" hidden>
+            <button class="mini-tool" id="fitImage" type="button"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><span>Ajustar</span></button>
+            <button class="mini-tool" id="rotateImage" type="button"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></svg><span>Girar</span></button>
+            <button class="mini-tool" id="invertImage" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><span>Inverter</span></button>
+            <button class="mini-tool danger-soft" id="removeImage" type="button"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M8 7l1 13h6l1-13"/></svg><span>Remover</span></button>
+          </div>
+        </div>
+        <div class="import-rail">
+          <button class="import-button steel" id="fileButton" type="button"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M13 3v6h6"/></svg><span>Arquivo</span></button>
+          <button class="import-button steel" id="cameraButton" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4Z"/><circle cx="12" cy="13" r="4"/></svg><span>Câmera</span></button>
+          <button class="import-button steel" id="linkButton" type="button"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span>Link</span></button>
+          <button class="import-button steel" id="qrButton" type="button"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-4v-2h-2v-2h4z"/></svg><span>QR Code</span></button>
+        </div>
+        <input id="fileInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden />
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+      </section>
+
+      <section class="panel report-panel" id="reportPanel">
+        <div class="panel-head report-panel-head">
+          <div><span class="section-kicker">04 • MODELO DO LAUDO</span><h2 id="templateHeading">Selecione uma radiografia</h2></div>
+          <button class="review-button" id="reviewAllButton" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8Z"/></svg>Revisar português</button>
+        </div>
+
+        <div class="template-empty" id="templateEmpty">
+          <div class="template-empty__mark">RAD</div>
+          <strong>Escolha Panorâmica, Periapical ou Interproximal</strong>
+          <span>O formulário clínico correspondente aparecerá aqui.</span>
+        </div>
+        <div id="templateContainer" class="template-container" hidden></div>
+        <div class="editor-legend" id="editorLegend" hidden><span class="legend-bullet">▪</span> Uma observação por linha. No PDF, cada linha vira um item. Em Periapical/Interproximal, escreva <b>DENTE 24:</b> para destacar o elemento em azul.</div>
+      </section>
+
+      <section class="final-check panel">
+        <label class="checkline"><input type="checkbox" id="academicConfirm" /><span class="checkline__box"></span><span>Confirmo que revisei o conteúdo. Este laudo é uma atividade acadêmica e será enviado para avaliação do professor.</span></label>
+      </section>
+    </main>
+
+    <nav class="action-dock" aria-label="Ações do laudo">
+      <div class="action-dock__inner">
+        <button class="dock-button" id="shareButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4"/><path d="M5 12v7h14v-7"/></svg><span>Compartilhar</span></button>
+        <button class="dock-button" id="printButton" type="button"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg><span>Imprimir</span></button>
+        <button class="dock-button dock-button--primary" id="pdfButton" type="button"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h6M8 14h8M8 17h6"/></svg><span>Salvar PDF</span></button>
+        <button class="dock-button dock-button--send" id="sendButton" type="button"><svg viewBox="0 0 24 24"><path d="M3 11.5 21 4l-7.5 17-2.3-7.2Z"/><path d="M11.2 13.8 21 4"/></svg><span>Enviar</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <dialog class="sheet" id="linkDialog"><form method="dialog" class="sheet__panel"><div class="sheet__handle"></div><div class="sheet__head"><div><span class="section-kicker">IMPORTAR POR ENDEREÇO</span><h3>Link da radiografia</h3></div><button class="dialog-close" value="cancel">×</button></div><label class="field"><span>URL da imagem</span><input type="url" id="imageUrl" placeholder="https://.../radiografia.jpg" /></label><p class="sheet__note">O servidor precisa permitir acesso CORS. Se o link não abrir, baixe a imagem e use “Arquivo”.</p><button class="wide-action steel" id="loadUrlButton" type="button">Carregar imagem</button></form></dialog>
+  <dialog class="sheet" id="qrDialog"><div class="sheet__panel"><div class="sheet__handle"></div><div class="sheet__head"><div><span class="section-kicker">LEITOR</span><h3>Escanear QR Code</h3></div><button class="dialog-close" id="closeQrButton">×</button></div><div id="qrReader" class="qr-reader"></div><p class="sheet__note">Aponte para um QR Code com o link direto da radiografia.</p></div></dialog>
+  <dialog class="sheet" id="reviewDialog"><div class="sheet__panel"><div class="sheet__handle"></div><div class="sheet__head"><div><span class="section-kicker">REVISÃO AVANÇADA</span><h3>Correção gramatical</h3></div><button class="dialog-close" id="closeReviewButton">×</button></div><div class="review-status"><div class="spinner"></div><div><strong>Revisando o texto…</strong><span>Somente linguagem. Achados, dentes, medidas e diagnósticos não podem ser inventados ou ampliados.</span></div></div></div></dialog>
+  <dialog class="sheet" id="messageDialog"><div class="sheet__panel message-panel"><div class="sheet__handle"></div><div class="message-icon" id="messageIcon">✓</div><h3 id="messageTitle">Pronto</h3><p id="messageText"></p><button class="wide-action steel" id="messageOk" type="button">OK</button></div></dialog>
+
+  <section id="printReport" class="print-report" aria-hidden="true"></section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="app.js"></script>
+</body>
+</html>
